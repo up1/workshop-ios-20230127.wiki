@@ -138,5 +138,16 @@ Info.plist
 </plist>
 ```
 
+Test Connection
+```
+$openssl s_client -connect jsonplaceholder.typicode.com:443 -servername jsonplaceholder.typicode.com -showcerts
+```
+
+Generate SPKI-SHA256-BASE64 
+```
+$openssl s_client -showcerts -servername jsonplaceholder.typicode.com -connect jsonplaceholder.typicode.com:443 </dev/null 2>/dev/null|openssl x509 -outform PEM | openssl x509 -inform pem -noout -outform pem -pubkey | openssl pkey -pubin -inform pem -outform der | openssl dgst -sha256 
+-binary | openssl enc -base64
+```
+
 ### Reference Webisites
 * https://github.com/MarcoEidinger/TestingNSPinnedDomains
