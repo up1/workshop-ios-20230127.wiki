@@ -1,5 +1,14 @@
 ## Alamorefire and Moya
 
+Podfile
+```
+pod 'Moya', '~> 15.0'  
+pod 'SwiftyJSON', '~> 4.0'
+pod 'Moya/RxSwift', '~> 15.0'
+pod 'Moya/ReactiveSwift', '~> 15.0'
+```
+
+MyAPI
 ```
 import Alamofire
 import SwiftyJSON
