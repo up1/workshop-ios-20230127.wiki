@@ -120,3 +120,6 @@ Info.plist
     </dict>
 </plist>
 ```
+
+### Reference Webisites
+* https://github.com/MarcoEidinger/TestingNSPinnedDomains
