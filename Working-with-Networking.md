@@ -86,3 +86,36 @@ extension MyService: TargetType {
 }
 
 ```
+
+## SSL Pinning
+
+Info.plist
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+    <dict>
+        ...
+        <key>NSAppTransportSecurity</key>
+        <dict>
+            <key>NSAllowsArbitraryLoads</key>
+            <false/>
+            <key>NSPinnedDomains</key>
+            <dict>
+                <key>jsonplaceholder.typicode.com</key>
+                <dict>
+                    <key>NSIncludesSubdomains</key>
+                    <true/>
+                    <key>NSPinnedLeafIdentities</key>
+                    <array>
+                        <dict>
+                            <key>SPKI-SHA256-BASE64</key>
+                            <string>XlCPXC6IrttTF9Y1887kS+efCCf3uFjHW6D1TUI9f+Q=</string>
+                        </dict>
+                    </array>
+                </dict>
+            </dict>
+        </dict>
+    </dict>
+</plist>
+```
