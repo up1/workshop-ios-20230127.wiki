@@ -94,7 +94,8 @@ class ChooseViewController: UIViewController {
 Sender
 ```
 class ViewController: UIViewController {
-   
+
+    
     @IBAction func onPressDelete(_ sender: Any) { 
  
         vc.change = setGender
@@ -110,14 +111,16 @@ Receiver
 ```
 class ChooseViewController: UIViewController {
     
-   
+    var change : ((String) -> Void)?
+    
     @IBAction func pressGenderButton(_ sender: Any) {
-             
-        // Return to previous VC
         navigationController?.popViewController(animated: true)
 
-        dismiss(animated: true, completion: nil)
-    }
+        dismiss(animated: true, completion: {
+            self.change!("XXX")
+        })
+
+    } 
 
 }
 ```
