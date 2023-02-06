@@ -88,6 +88,7 @@ extension MyService: TargetType {
 ```
 
 ## SSL Pinning
+* [Apple :: Identity Pinning: How to configure server certificates for your app](https://developer.apple.com/news/?id=g9ejcf8y)
 
 Info.plist
 ```
