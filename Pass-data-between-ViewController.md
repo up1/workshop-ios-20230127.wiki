@@ -1,9 +1,10 @@
 # Pass data between ViewController
 * Seque
-* Notification Center
-* Singleton
 * Delegation pattern
 * Closure
+* Notification Center
+* Singleton
+
 
 ## 1. Seque
 
@@ -36,4 +37,148 @@ class SecondViewController: UIViewController {
 
         // TODO
     }
+```
+
+## 2. Delegate pattern
+
+Delegate protocol
+```
+protocol ChooseDelegate : AnyObject {
+   func genderChoosen( gender: String)
+}
+```
+
+Sender
+```
+class ViewController: UIViewController, ChooseDelegate {
+    
+    @IBAction func onPressDelete(_ sender: Any) {
+
+        if let vc = storyboard?.instantiateViewController(
+               withIdentifier: "choose_gender") as? ChooseViewController {
+
+                    vc.delegate = self
+                    self.navigationController?.pushViewController(vc, animated: true)
+
+                }
+    }
+    
+    func genderChoosen(gender: String) {
+        print("Choosen gender = " + gender)
+    }
+    
+}
+```
+
+Receiver
+```
+class ChooseViewController: UIViewController {
+    
+    weak var delegate: ChooseDelegate?
+
+    @IBAction func pressGenderButton(_ sender: Any) {
+        
+        delegate?.genderChoosen(gender: "Female")
+        
+        
+        // Return to previous VC
+        navigationController?.popViewController(animated: true)
+        dismiss(animated: true, completion: nil)
+    }
+
+}
+```
+
+## 3. Closure
+
+Sender
+```
+class ViewController: UIViewController {
+   
+    @IBAction func onPressDelete(_ sender: Any) { 
+ 
+        vc.change = setGender
+
+    }
+    
+    func setGender(gender: String) {
+        print("Set gender = " + gender)
+    }
+```
+
+Receiver
+```
+class ChooseViewController: UIViewController {
+    
+   
+    @IBAction func pressGenderButton(_ sender: Any) {
+             
+        // Return to previous VC
+        navigationController?.popViewController(animated: true)
+
+        dismiss(animated: true, completion: nil)
+    }
+
+}
+```
+
+## 4. Notification Center
+
+Observer
+```
+class ViewController: UIViewController {
+   
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        NotificationCenter.default.addObserver(self, 
+selector: #selector(didReceiveData(_:)), 
+name: Notification.Name("DataNotification"), object: nil)
+    }
+
+    @objc func didReceiveData(_ notification: Notification) {
+        if let data = notification.userInfo?["data"] as? String {
+            setGender(gender: data)
+        }
+    }
+    
+    deinit {
+        NotificationCenter.default.removeObserver(self)
+    } 
+
+}
+```
+
+Producer/Sender
+```
+class ChooseViewController: UIViewController {
+    
+    @IBAction func pressGenderButton(_ sender: Any) {
+        
+        let data = "Some data"
+        NotificationCenter.default.post(name: Notification.Name("DataNotification"), 
+             object: nil, userInfo: ["data": data])
+        
+    }
+
+}
+```
+
+## 5. Singleton pattern
+```
+class MySharedData {
+
+    static let instance = MySharedData()
+    
+    // Private constructor
+    private init(){
+        
+    }
+    
+    // Global variables and function
+    var isOpen = true
+    
+    func getDataByKey(key: String) -> String {
+        return ""
+    }
+}
 ```
